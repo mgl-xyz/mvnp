@@ -1,7 +1,7 @@
 {
   "repository": "https://repo1.maven.org/maven2",
   "backupDir": ".mvnp/back",
-  "autoBackup": true,
+  "autoBackup": false,
   "backupKeepCount": 2,
   "metadataCacheDir": ".mvnp/cache/metadata",
   "policy": "latest-releases",

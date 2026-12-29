@@ -56,7 +56,7 @@ Enhanced Maven tooling.
 - **Upgrade** dependency and plugin versions in `pom.xml`
 - **Backup** `pom.xml` files with incremental version numbers
 - **Restore** any previous backup (latest by default)
-- **Auto-backup** before every upgrade (enabled by default)
+- **Optional auto-backup** before upgrades (disabled by default)
 - Policies aligned with [Maven Versions Plugin](https://www.mojohaus.org/versions/versions-maven-plugin/)
 - Query versions from Maven Central (custom repository URL supported)
 
@@ -66,7 +66,7 @@ Enhanced Maven tooling.
 # Preview upgrades in the current project
 mvnp upgrade --dry-run
 
-# Upgrade dependencies (auto-backup enabled by default)
+# Upgrade dependencies (auto-backup disabled by default)
 mvnp upgrade
 
 # Manually create a backup
@@ -200,7 +200,7 @@ Example `.mvnp/settings.json`:
 {
   "repository": "https://repo1.maven.org/maven2",
   "backupDir": ".mvnp/back",
-  "autoBackup": true,
+  "autoBackup": false,
   "backupKeepCount": 2,
   "metadataCacheDir": ".mvnp/cache/metadata",
   "policy": "latest-releases",
@@ -297,13 +297,13 @@ Running `mvnp upgrade` updates `<jackson2.version>` in properties, not the `${ja
 
 ## Auto-backup Behavior
 
-When running `mvnp upgrade` (without `--dry-run`):
+When `"autoBackup": true` is configured, running `mvnp upgrade` (without `--dry-run`):
 
 1. mvnp evaluates available upgrades
 2. If changes are needed, it automatically creates a new backup
 3. Then it writes the upgraded `pom.xml` files
 
-Use `"autoBackup": false` in settings or `--no-backup` on the command line to disable this behavior.
+Automatic backups are disabled by default. Set `"autoBackup": true` in settings to enable them; use `--no-backup` to disable them for a command.
 
 By default, only the latest **2** backup versions are kept (`"backupKeepCount": 2`). When a new backup is created, older versions are removed automatically. Set `"backupKeepCount": 0` to retain all backups.
 
@@ -319,7 +319,7 @@ npm `package.json` upgrade tool with mvnp-aligned CLI. Core behavior is similar 
 - **Preserves the original file** — only version strings are replaced, no full-file rewrite
 - **Preserve semver range style** (e.g. `^1.2.0` → `^2.0.0`)
 - **Backup / restore** `package.json` files (default `.nvnp/back`)
-- **Auto-backup** before upgrade (enabled by default)
+- **Optional auto-backup** before upgrade (disabled by default)
 - Query versions from npm registry (custom registry URL supported)
 - Targets: `latest` (default), `greatest`, `minor`, `patch`, `semver`
 

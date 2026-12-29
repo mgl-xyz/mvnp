@@ -56,7 +56,7 @@ Maven 增强工具。
 - **升级** `pom.xml` 中的依赖与插件版本
 - **备份** `pom.xml` 文件，支持递增版本号
 - **恢复** 任意历史备份（默认恢复最新一次）
-- **自动备份**：每次升级前默认自动备份
+- **自动备份**：可配置，默认关闭
 - 升级策略与 [Maven Versions Plugin](https://www.mojohaus.org/versions/versions-maven-plugin/) 对齐
 - 从 Maven Central 查询版本（支持自定义仓库地址）
 
@@ -66,7 +66,7 @@ Maven 增强工具。
 # 预览当前项目的可升级项
 mvnp upgrade --dry-run
 
-# 升级依赖（默认自动备份）
+# 升级依赖（默认不自动备份）
 mvnp upgrade
 
 # 手动创建备份
@@ -200,7 +200,7 @@ mvnp settings show [目录]
 {
   "repository": "https://repo1.maven.org/maven2",
   "backupDir": ".mvnp/back",
-  "autoBackup": true,
+  "autoBackup": false,
   "backupKeepCount": 2,
   "metadataCacheDir": ".mvnp/cache/metadata",
   "policy": "latest-releases",
@@ -297,13 +297,13 @@ mvnp 会扫描并升级以下区块中的显式版本：
 
 ## 自动备份机制
 
-执行 `mvnp upgrade`（未加 `--dry-run`）时：
+配置 `"autoBackup": true` 后，执行 `mvnp upgrade`（未加 `--dry-run`）时：
 
 1. 评估可升级项
 2. 若有变更，自动创建新备份
 3. 写入升级后的 `pom.xml`
 
-在配置中设置 `"autoBackup": false`，或使用命令行 `--no-backup` 可关闭自动备份。
+自动备份默认关闭。若需开启，在配置中设置 `"autoBackup": true`；使用 `--no-backup` 可对单次命令关闭自动备份。
 
 默认只保留最近 **2** 个备份版本（`"backupKeepCount": 2`）。创建新备份时会自动删除更早的版本，类似监控循环覆盖录制。设置 `"backupKeepCount": 0` 可保留全部备份。
 
@@ -319,7 +319,7 @@ npm `package.json` 依赖升级工具，CLI 与 mvnp 对齐，核心能力与 np
 - **保留原文件**：只替换版本字符串，不整文件重写
 - **保留 semver 写法**（如 `^1.2.0` → `^2.0.0`）
 - **备份 / 恢复** `package.json`（默认 `.nvnp/back`）
-- **自动备份**：升级前默认自动备份
+- **自动备份**：可配置，默认关闭
 - 从 npm registry 查询版本（支持私服地址）
 - 升级目标：`latest`（默认）、`greatest`、`minor`、`patch`、`semver`
 
@@ -329,7 +329,7 @@ npm `package.json` 依赖升级工具，CLI 与 mvnp 对齐，核心能力与 np
 # 预览
 nvnp upgrade --dry-run
 
-# 升级（默认自动备份）
+# 升级（默认不自动备份）
 nvnp upgrade
 
 # 备份 / 恢复

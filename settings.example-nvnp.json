@@ -1,7 +1,7 @@
 {
   "registry": "https://registry.npmjs.org",
   "backupDir": ".nvnp/back",
-  "autoBackup": true,
+  "autoBackup": false,
   "backupKeepCount": 2,
   "metadataCacheDir": ".nvnp/cache/registry",
   "target": "latest",

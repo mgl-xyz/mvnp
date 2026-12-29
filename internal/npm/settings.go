@@ -123,7 +123,7 @@ func SaveSettingsFile(path string, settings Settings) error {
 
 func ResolveSettings(projectRoot string, overrides SettingsOverrides) (ResolvedSettings, error) {
 	defaults := DefaultSettings()
-	autoBackup := true
+	autoBackup := false
 	if defaults.AutoBackup != nil {
 		autoBackup = *defaults.AutoBackup
 	}

@@ -36,7 +36,7 @@ func runUpgrade(args []string) error {
 	ignoreSelect := fs.Bool("ignore-select", false, "interactively choose packages to ignore")
 	pomPath := fs.String("pom", "", "use a specific pom.xml for list/select")
 
-	if err := fs.Parse(args); err != nil {
+	if err := fs.Parse(flagsBeforeArgs(fs, args)); err != nil {
 		return err
 	}
 

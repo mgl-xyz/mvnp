@@ -35,7 +35,7 @@ func runUpgrade(args []string) error {
 	packagePath := fs.String("package", "", "use a specific package.json for list/select")
 	depRaw := fs.String("dep", "", "dependency sections: prod,dev,peer,optional (comma-separated)")
 
-	if err := fs.Parse(args); err != nil {
+	if err := fs.Parse(flagsBeforeArgs(fs, args)); err != nil {
 		return err
 	}
 
