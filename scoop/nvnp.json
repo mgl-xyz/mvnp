@@ -1,21 +1,21 @@
 {
-    "version": "1.0.2",
+    "version": "1.0.3",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/mgl-xyz/mvnp/releases/download/v1.0.2/mvnp_1.0.2_windows_amd64.zip",
+            "url": "https://github.com/mgl-xyz/mvnp/releases/download/v1.0.3/mvnp_1.0.3_windows_amd64.zip",
             "bin": [
                 "nvnp.exe",
                 "mvnp.exe"
             ],
-            "hash": "c6959f97d2218ae8e7c8fcecd4dfbd709dede0734973e8e5f74781f905c9d3cd"
+            "hash": "6d3887a56cfbe6c35183545d9510cc321b774f574023021f886e10819e411262"
         },
         "arm64": {
-            "url": "https://github.com/mgl-xyz/mvnp/releases/download/v1.0.2/mvnp_1.0.2_windows_arm64.zip",
+            "url": "https://github.com/mgl-xyz/mvnp/releases/download/v1.0.3/mvnp_1.0.3_windows_arm64.zip",
             "bin": [
-                "mvnp.exe",
-                "nvnp.exe"
+                "nvnp.exe",
+                "mvnp.exe"
             ],
-            "hash": "c94ec569963616c0d4b3093b28741a6da6ccd0972e41e3e62f25b9e5d608d972"
+            "hash": "04d6a5cfa6135398e9adee92782bddf691bb9198c9cbefa3e2e1d220f50285d4"
         }
     },
     "homepage": "https://github.com/mgl-xyz/mvnp",
